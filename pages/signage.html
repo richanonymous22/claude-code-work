@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Signage & Screens — Plemmo</title>
+  <meta name="description" content="Plemmo designs, supplies and installs premium digital signage and illuminated signs — menu boards, window screens, neon, outdoor displays and touch kiosks that turn heads and grow your brand.">
+
+  <link rel="stylesheet" href="../styles.css">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ============ SIGNAGE PAGE SCOPED STYLES ============ */
+
+    .sig-eyebrow { text-transform: uppercase; letter-spacing: 0.22em; font-size: 13px; font-weight: 700; color: var(--accent); display: block; margin-bottom: 16px; text-align: center; }
+    .sig-section-title { text-align: center; font-size: clamp(40px, 5.5vw, 72px); line-height: 1; margin-bottom: 16px; }
+    .sig-section-sub { text-align: center; color: var(--text-light-muted); font-size: 18px; max-width: 620px; margin: 0 auto 56px; }
+    .dark-section .sig-section-sub { color: var(--text-dark-muted); }
+
+    /* ---- HERO ---- */
+    .sig-hero { position: relative; background: var(--bg-dark); color: #fff; padding: 200px 0 90px; overflow: hidden; }
+    .sig-hero .hero-bg-grid { position:absolute; inset:0; }
+    .sig-hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
+    .sig-hero h1 { font-size: clamp(56px, 8vw, 110px); line-height: 0.92; margin-bottom: 24px; }
+    .sig-hero h1 .accent-text { display:block; }
+    .sig-hero p.lead { font-size: 20px; color: var(--text-dark-muted); line-height: 1.6; max-width: 520px; margin-bottom: 36px; }
+    .sig-hero-badges { display:flex; flex-wrap: wrap; gap: 28px; margin-top: 44px; }
+    .sig-hero-badge { display:flex; align-items:center; gap: 12px; }
+    .sig-hero-badge iconify-icon { font-size: 30px; color: var(--accent); }
+    .sig-hero-badge strong { display:block; font-size: 14px; color:#fff; }
+    .sig-hero-badge span { font-size: 13px; color: var(--text-dark-muted); }
+
+    /* hero collage */
+    .sig-hero-collage { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: repeat(2, 1fr); gap: 16px; height: 520px; }
+    .sig-hero-collage figure { margin:0; border-radius: var(--radius-lg); overflow:hidden; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+    .sig-hero-collage img { width:100%; height:100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .sig-hero-collage figure:hover img { transform: scale(1.06); }
+    .sig-hero-collage .c-main { grid-row: span 2; }
+    .sig-hero-glow { position:absolute; width: 300px; height: 300px; background: var(--accent); filter: blur(120px); opacity: 0.25; border-radius:50%; bottom: -60px; right: -40px; z-index:0; }
+
+    /* ---- SOLUTIONS GRID ---- */
+    .sig-solutions-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .sig-sol-card { position: relative; border-radius: var(--radius-lg); overflow:hidden; min-height: 320px; display:flex; flex-direction:column; justify-content:flex-end; padding: 28px; text-decoration:none; color:#fff; background:#000; isolation:isolate; }
+    .sig-sol-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.55; z-index:-1; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), opacity 0.6s; }
+    .sig-sol-card::after { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 60%); z-index:-1; }
+    .sig-sol-card:hover img { transform: scale(1.08); opacity:0.7; }
+    .sig-sol-card iconify-icon { font-size: 30px; color: var(--accent); margin-bottom: 14px; }
+    .sig-sol-card h3 { font-family: var(--font-body); font-weight: 700; font-size: 21px; margin-bottom: 8px; }
+    .sig-sol-card p { font-size: 14px; color:#cbd5e1; line-height:1.5; margin-bottom: 16px; }
+    .sig-sol-link { display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.05em; }
+    .sig-sol-card.featured { grid-column: span 2; }
+
+    /* ---- BEFORE / AFTER ---- */
+    .ba-wrap { position: relative; max-width: 1000px; margin: 0 auto; border-radius: var(--radius-xl); overflow:hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.5); aspect-ratio: 16/8; user-select:none; }
+    .ba-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .ba-after { clip-path: inset(0 0 0 50%); }
+    .ba-label { position:absolute; top:20px; padding:6px 16px; border-radius:100px; font-size:12px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; z-index:5; }
+    .ba-label.before { left:20px; background: rgba(0,0,0,0.7); color:#fff; }
+    .ba-label.after { right:20px; background: var(--accent); color:#000; }
+    .ba-handle { position:absolute; top:0; bottom:0; left:50%; width:3px; background:var(--accent); transform: translateX(-50%); z-index:6; cursor: ew-resize; }
+    .ba-knob { position:absolute; top:50%; left:50%; transform: translate(-50%,-50%); width:54px; height:54px; border-radius:50%; background: var(--accent); display:flex; align-items:center; justify-content:center; color:#000; font-size:24px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .ba-range { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; z-index:7; margin:0; }
+    .ba-benefits { display:grid; grid-template-columns: repeat(4,1fr); gap:24px; max-width:1000px; margin: 40px auto 0; }
+    .ba-benefit { display:flex; gap:14px; align-items:flex-start; }
+    .ba-benefit iconify-icon { font-size:26px; color: var(--accent); flex-shrink:0; }
+    .ba-benefit strong { display:block; color:#fff; font-size:15px; margin-bottom:4px; }
+    .ba-benefit span { font-size:13px; color: var(--text-dark-muted); line-height:1.5; }
+
+    /* ---- PACKAGES + DISPLAYS ---- */
+    .sig-commerce-grid { display:grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items:start; }
+    .pkg-panel { background:#fff; border:1px solid #e8edf3; border-radius: var(--radius-xl); padding: 36px; box-shadow: 0 30px 60px rgba(15,23,42,0.06); }
+    .pkg-panel h3 { font-family: var(--font-body); font-weight:800; font-size:24px; color:var(--bg-dark); margin-bottom:8px; }
+    .pkg-panel .pkg-intro { color: var(--text-light-muted); font-size:15px; margin-bottom:28px; line-height:1.6; }
+    .pkg-cards { display:grid; grid-template-columns: repeat(3,1fr); gap:16px; }
+    .pkg-card { border:1.5px solid #e8edf3; border-radius: var(--radius-md); padding:22px 18px; position:relative; transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+    .pkg-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 16px 30px rgba(15,23,42,0.08); }
+    .pkg-card.popular { border-color: var(--accent); box-shadow: 0 16px 36px rgba(198,255,0,0.18); }
+    .pkg-tag { position:absolute; top:-11px; left:18px; background:#0f172a; color:#fff; font-size:10px; font-weight:800; letter-spacing:0.08em; padding:4px 10px; border-radius:100px; text-transform:uppercase; }
+    .pkg-card.popular .pkg-tag { background: var(--accent); color:#000; }
+    .pkg-card h4 { font-family: var(--font-body); font-weight:800; font-size:18px; color:var(--bg-dark); margin: 6px 0 4px; }
+    .pkg-card .pkg-for { font-size:12.5px; color:var(--text-light-muted); margin-bottom:16px; min-height:34px; line-height:1.4; }
+    .pkg-feats { list-style:none; padding:0; margin:0 0 18px; }
+    .pkg-feats li { font-size:13px; color:#334155; display:flex; align-items:center; gap:8px; padding:5px 0; }
+    .pkg-feats li iconify-icon { color: var(--accent); font-size:16px; }
+    .pkg-price { font-family: var(--font-heading); font-size:34px; color:var(--bg-dark); line-height:1; }
+    .pkg-price small { font-family: var(--font-body); font-size:12px; color:var(--text-light-muted); font-weight:600; }
+    .pkg-btn { display:block; text-align:center; margin-top:16px; background:var(--bg-dark); color:#fff; padding:11px; border-radius:var(--radius-sm); font-weight:700; font-size:13px; text-decoration:none; transition: background 0.2s; }
+    .pkg-card.popular .pkg-btn, .pkg-btn:hover { background: var(--accent); color:#000; }
+    .pkg-note { font-size:13px; color:var(--text-light-muted); margin-top:22px; text-align:center; }
+
+    .displays-panel h3 { font-family: var(--font-body); font-weight:800; font-size:24px; color:var(--bg-dark); margin-bottom:8px; }
+    .displays-panel .pkg-intro { color: var(--text-light-muted); font-size:15px; margin-bottom:28px; }
+    .display-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:16px; }
+    .display-card { background:#fff; border:1px solid #e8edf3; border-radius: var(--radius-md); padding:18px; transition: transform 0.25s, box-shadow 0.25s; }
+    .display-card:hover { transform: translateY(-4px); box-shadow:0 16px 30px rgba(15,23,42,0.08); }
+    .display-thumb { border-radius: var(--radius-sm); overflow:hidden; aspect-ratio: 16/10; margin-bottom:14px; background:#0f172a; }
+    .display-thumb img { width:100%; height:100%; object-fit:cover; }
+    .display-card h5 { font-family: var(--font-body); font-weight:700; font-size:16px; color:var(--bg-dark); margin-bottom:2px; }
+    .display-card .spec { font-size:12px; color:var(--text-light-muted); margin-bottom:12px; }
+    .display-card .price { font-family: var(--font-heading); font-size:26px; color:var(--bg-dark); }
+    .display-card .price small { font-family:var(--font-body); font-size:11px; color:var(--text-light-muted); font-weight:600; }
+    .display-card .view { display:block; text-align:center; margin-top:12px; border:1.5px solid #e8edf3; padding:9px; border-radius:var(--radius-sm); font-size:12px; font-weight:700; color:var(--bg-dark); text-decoration:none; transition: all 0.2s; }
+    .display-card .view:hover { border-color:var(--accent); background:var(--accent); }
+
+    /* custom signage strip */
+    .custom-strip { display:flex; align-items:center; justify-content:space-between; gap:24px; background: var(--bg-dark); color:#fff; border-radius: var(--radius-xl); padding: 32px 40px; margin-top: 32px; flex-wrap:wrap; }
+    .custom-strip .cs-left { display:flex; align-items:center; gap:20px; }
+    .custom-strip iconify-icon { font-size:42px; color:var(--accent); }
+    .custom-strip h4 { font-family:var(--font-body); font-weight:800; font-size:20px; margin-bottom:4px; }
+    .custom-strip p { color:var(--text-dark-muted); font-size:14px; max-width:520px; }
+
+    /* ---- PROCESS ---- */
+    .process-grid { display:grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items:center; }
+    .proc-steps { position:relative; }
+    .proc-row { display:grid; grid-template-columns: repeat(3,1fr); gap:24px 28px; }
+    .proc-step { position:relative; }
+    .proc-num { width:48px; height:48px; border-radius:50%; background:var(--accent); color:#000; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:14px; }
+    .proc-step h4 { font-family:var(--font-body); font-weight:700; font-size:17px; color:var(--bg-dark); margin-bottom:6px; }
+    .proc-step p { font-size:13.5px; color:var(--text-light-muted); line-height:1.55; }
+    .install-card { background: var(--bg-dark); border-radius: var(--radius-xl); overflow:hidden; box-shadow: 0 30px 60px rgba(15,23,42,0.12); }
+    .install-card img { width:100%; height:220px; object-fit:cover; }
+    .install-body { padding: 28px; color:#fff; }
+    .install-body h4 { font-family:var(--font-body); font-weight:800; font-size:20px; margin-bottom:10px; }
+    .install-body > p { color:var(--text-dark-muted); font-size:14px; line-height:1.6; margin-bottom:18px; }
+    .install-list { list-style:none; padding:0; margin:0; }
+    .install-list li { display:flex; align-items:center; gap:10px; font-size:14px; color:#e2e8f0; padding:6px 0; }
+    .install-list iconify-icon { color:var(--accent); font-size:20px; }
+
+    /* ---- INDUSTRIES ---- */
+    .ind-grid { display:grid; grid-template-columns: repeat(7,1fr); gap:14px; }
+    .ind-card { position:relative; border-radius:var(--radius-md); overflow:hidden; aspect-ratio: 3/4; }
+    .ind-card img { width:100%; height:100%; object-fit:cover; transition: transform 0.5s ease; }
+    .ind-card:hover img { transform:scale(1.1); }
+    .ind-card::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.85), transparent 70%); }
+    .ind-card span { position:absolute; bottom:14px; left:0; right:0; text-align:center; color:#fff; font-size:12.5px; font-weight:700; z-index:2; padding:0 6px; line-height:1.25; }
+
+    /* ---- FAQ ---- */
+    .faq-layout { display:grid; grid-template-columns: 1fr 1fr 0.85fr; gap:24px; align-items:start; }
+    .faq-col { display:flex; flex-direction:column; gap:12px; }
+    .faq-item { border-bottom:1px solid #e2e8f0; }
+    .faq-q { width:100%; text-align:left; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0; font-size:15px; font-weight:600; color:var(--bg-dark); font-family:var(--font-body); }
+    .faq-q iconify-icon { font-size:22px; color:var(--accent); transition: transform 0.3s; flex-shrink:0; }
+    .faq-item.open .faq-q iconify-icon { transform: rotate(45deg); }
+    .faq-a { max-height:0; overflow:hidden; transition: max-height 0.35s ease; }
+    .faq-a p { padding:0 0 18px; font-size:14px; color:var(--text-light-muted); line-height:1.6; }
+    .faq-cta { background:var(--bg-dark); border-radius:var(--radius-xl); padding:36px; color:#fff; }
+    .faq-cta iconify-icon { font-size:40px; color:var(--accent); margin-bottom:18px; }
+    .faq-cta h4 { font-family:var(--font-body); font-weight:800; font-size:22px; margin-bottom:10px; }
+    .faq-cta p { color:var(--text-dark-muted); font-size:14px; line-height:1.6; margin-bottom:22px; }
+
+    /* ---- BIG CTA ---- */
+    .sig-cta { background: var(--accent); color:#000; padding: 70px 0; position:relative; overflow:hidden; }
+    .sig-cta-inner { display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+    .sig-cta h2 { font-size: clamp(40px,5vw,68px); line-height:0.95; }
+    .sig-cta p { font-size:17px; font-weight:500; margin-top:12px; max-width:420px; }
+    .btn-dark { background:#0f172a; color:#fff; padding:16px 28px; border-radius:var(--radius-sm); font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition: transform 0.2s; }
+    .btn-dark:hover { transform: translateY(-3px); }
+    .btn-ghost-dark { background:transparent; color:#000; border:2px solid #000; padding:14px 26px; border-radius:var(--radius-sm); font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:10px; }
+    .sig-cta-watermark { position:absolute; right:-40px; top:50%; transform:translateY(-50%); font-size:340px; opacity:0.12; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 1024px) {
+      .sig-hero-grid { grid-template-columns: 1fr; }
+      .sig-hero-collage { height: 420px; margin-top: 16px; }
+      .sig-solutions-grid { grid-template-columns: repeat(2,1fr); }
+      .sig-sol-card.featured { grid-column: span 2; }
+      .sig-commerce-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+      .ind-grid { grid-template-columns: repeat(4,1fr); }
+      .faq-layout { grid-template-columns: 1fr; }
+      .ba-benefits { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 640px) {
+      .sig-solutions-grid { grid-template-columns: 1fr; }
+      .sig-sol-card.featured { grid-column: span 1; }
+      .pkg-cards { grid-template-columns: 1fr; }
+      .display-grid { grid-template-columns: 1fr; }
+      .proc-row { grid-template-columns: 1fr; }
+      .ind-grid { grid-template-columns: repeat(2,1fr); }
+      .ba-benefits { grid-template-columns: 1fr; }
+      .sig-hero-collage { grid-template-columns: 1fr; grid-template-rows: 1fr; height: 280px; }
+      .sig-hero-collage figure:not(.c-main) { display:none; }
+      .custom-strip { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot"></div>
+
+<!-- STICKY NAVIGATION -->
+<nav class="site-nav glass-nav">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <iconify-icon icon="solar:layers-minimalistic-bold-duotone" width="28" style="color: var(--accent)"></iconify-icon>
+      <a href="../index.html" style="color:#fff; text-decoration:none;">Plemmo</a>
+    </div>
+    <div class="nav-links">
+      <a href="card-machines.html" class="magnetic" data-strength="20">Card Machines</a>
+      <a href="epos.html" class="magnetic" data-strength="20">EPOS Systems</a>
+      <a href="../index.html#funding" class="magnetic" data-strength="20">Business Funding</a>
+      <a href="signage.html" class="magnetic" data-strength="20" style="color:#fff">Signage</a>
+    </div>
+    <div class="nav-actions">
+      <a href="tel:07842088092" class="btn-text magnetic" data-strength="20">
+        <iconify-icon icon="solar:phone-calling-bold-duotone"></iconify-icon> 07842 088092
+      </a>
+      <a href="#quote" class="btn-solid magnetic" data-strength="40">Get a Free Quote</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="sig-hero">
+  <div class="hero-bg-grid"></div>
+  <div class="container sig-hero-grid">
+    <div class="hero-content">
+      <span class="highlight-label">Digital Screens & Signage</span>
+      <h1 class="reveal-up">Your business,<br><span class="accent-text">brighter.</span></h1>
+      <p class="lead reveal-up delay-1">We design, supply and install premium digital signage and illuminated signs that turn heads, engage customers and grow your brand — end to end, from concept to install.</p>
+
+      <div class="hero-buttons reveal-up delay-2">
+        <a href="#quote" class="btn-solid btn-large magnetic" data-strength="40">Book a Free Design Consultation</a>
+        <a href="#packages" class="btn-outline btn-large magnetic" data-strength="40">Get a Quote</a>
+      </div>
+
+      <div class="sig-hero-badges reveal-up delay-2">
+        <div class="sig-hero-badge">
+          <iconify-icon icon="solar:widget-add-bold-duotone"></iconify-icon>
+          <div><strong>End-to-end Service</strong><span>Design to installation</span></div>
+        </div>
+        <div class="sig-hero-badge">
+          <iconify-icon icon="solar:map-point-bold-duotone"></iconify-icon>
+          <div><strong>UK Local Support</strong><span>Real human team</span></div>
+        </div>
+        <div class="sig-hero-badge">
+          <iconify-icon icon="solar:medal-ribbons-star-bold-duotone"></iconify-icon>
+          <div><strong>Premium Quality</strong><span>Built to perform</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="sig-hero-glow"></div>
+      <div class="sig-hero-collage reveal-right">
+        <figure class="c-main"><img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?auto=format&fit=crop&q=80&w=700" alt="Illuminated shopfront signage at night"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&q=80&w=500" alt="Digital menu board screens"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&q=80&w=500" alt="Neon sign glowing"></figure>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SOLUTIONS GRID -->
+<section class="section-padding light-bg">
+  <div class="container">
+    <span class="sig-eyebrow reveal-up">Our Digital Signage Solutions</span>
+    <h2 class="sig-section-title dark-heading reveal-up">The right screen or sign<br>for <span class="accent-text">every space.</span></h2>
+    <div style="height:48px"></div>
+
+    <div class="sig-solutions-grid">
+      <a href="#quote" class="sig-sol-card featured reveal-up">
+        <img src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&q=80&w=800" alt="Digital menu boards">
+        <iconify-icon icon="solar:posts-carousel-vertical-bold-duotone"></iconify-icon>
+        <h3>Digital Menu Boards</h3>
+        <p>Bright, crisp menus that speed up orders and boost average spend — update prices and offers in seconds.</p>
+        <span class="sig-sol-link">Learn more <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
+      </a>
+      <a href="#quote" class="sig-sol-card reveal-up delay-1">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=600" alt="Window screens">
+        <iconify-icon icon="solar:gallery-wide-bold-duotone"></iconify-icon>
+        <h3>Window Screens</h3>
+        <p>Make your windows work 24/7 with stunning high-brightness screens.</p>
+        <span class="sig-sol-link">Learn more <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
+      </a>
+      <a href="#quote" class="sig-sol-card reveal-up delay-2">
+        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&q=80&w=600" alt="Advertising displays">
+        <iconify-icon icon="solar:videocamera-record-bold-duotone"></iconify-icon>
+        <h3>Advertising Displays</h3>
+        <p>Promote offers and campaigns with dynamic visual impact.</p>
+        <span class="sig-sol-link">Learn more <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
+      </a>
+      <a href="#quote" class="sig-sol-card reveal-up">
+        <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&q=80&w=600" alt="Shopfront signs">
+        <iconify-icon icon="solar:shop-2-bold-duotone"></iconify-icon>
+        <h3>Shopfront Signs</h3>
+        <p>Custom illuminated signs that build presence and brand trust.</p>
+        <span class="sig-sol-link">Learn more <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
+      </a>
+      <a href="#quote" class="sig-sol-card reveal-up delay-1">
+        <img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&q=80&w=600" alt="LED neon signs">
+        <iconify-icon icon="solar:lightbulb-bolt-bold-duotone"></iconify-icon>
+        <h3>LED Neon Signs</h3>
+        <p>Modern neon that adds personality and creates share-worthy moments.</p>
+        <span class="sig-sol-link">Learn more <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
+      </a>
+      <a href="#quote" class="sig-sol-card reveal-up delay-2">
+        <img src="https://images.unsplash.com/photo-1517411032315-54ef2cb783bb?auto=format&fit=crop&q=80&w=600" alt="Outdoor displays">
+        <iconify-icon icon="solar:cloudy-bold-duotone"></iconify-icon>
+        <h3>Outdoor Displays</h3>
+        <p>Weatherproof screens built bright for any outdoor environment.</p>
+        <span class="sig-sol-link">Learn more <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
+      </a>
+      <a href="#quote" class="sig-sol-card reveal-up">
+        <img src="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&fit=crop&q=80&w=600" alt="Touch kiosks">
+        <iconify-icon icon="solar:hand-shake-bold-duotone"></iconify-icon>
+        <h3>Touch Kiosks</h3>
+        <p>Interactive experiences that inform, engage and convert.</p>
+        <span class="sig-sol-link">Learn more <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
+      </a>
+      <a href="#quote" class="sig-sol-card reveal-up delay-1" style="background:var(--accent); color:#000;">
+        <iconify-icon icon="solar:magic-stick-3-bold-duotone" style="color:#000;"></iconify-icon>
+        <h3 style="color:#000;">Not sure what you need?</h3>
+        <p style="color:#1a1a1a;">Book a free design consultation and we'll recommend the perfect solution.</p>
+        <span class="sig-sol-link" style="color:#000;">Talk to us <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="section-padding dark-section">
+  <div class="container">
+    <span class="sig-eyebrow reveal-up">Real Impact. Real Results.</span>
+    <h2 class="sig-section-title reveal-up" style="color:#fff;">From overlooked to <span class="accent-text">unmissable.</span></h2>
+    <p class="sig-section-sub reveal-up">Drag the slider to see how the right signage transforms a tired storefront into a brand that demands attention.</p>
+
+    <div class="ba-wrap reveal-up" id="baWrap">
+      <img class="ba-img ba-before" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200&sat=-100" alt="Storefront before signage">
+      <img class="ba-img ba-after" id="baAfter" src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&q=80&w=1200" alt="Storefront after signage">
+      <span class="ba-label before">Before</span>
+      <span class="ba-label after">After</span>
+      <div class="ba-handle" id="baHandle"><div class="ba-knob"><iconify-icon icon="solar:double-alt-arrow-right-bold"></iconify-icon></div></div>
+      <input type="range" class="ba-range" id="baRange" min="0" max="100" value="50" aria-label="Compare before and after">
+    </div>
+
+    <div class="ba-benefits">
+      <div class="ba-benefit reveal-up"><iconify-icon icon="solar:star-bold-duotone"></iconify-icon><div><strong>Stand Out</strong><span>Get noticed in a crowded market.</span></div></div>
+      <div class="ba-benefit reveal-up delay-1"><iconify-icon icon="solar:users-group-rounded-bold-duotone"></iconify-icon><div><strong>Engage More</strong><span>Captivate and inform your audience.</span></div></div>
+      <div class="ba-benefit reveal-up delay-1"><iconify-icon icon="solar:graph-up-bold-duotone"></iconify-icon><div><strong>Drive Sales</strong><span>Convert attention into revenue.</span></div></div>
+      <div class="ba-benefit reveal-up delay-2"><iconify-icon icon="solar:verified-check-bold-duotone"></iconify-icon><div><strong>Build Brand Trust</strong><span>Look professional, stay top of mind.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES + DISPLAYS -->
+<section id="packages" class="section-padding light-bg">
+  <div class="container">
+    <span class="sig-eyebrow reveal-up">Popular Packages & Products</span>
+    <h2 class="sig-section-title dark-heading reveal-up">Ready to go. <span class="accent-text">Built to perform.</span></h2>
+    <div style="height:48px"></div>
+
+    <div class="sig-commerce-grid">
+      <!-- Packages -->
+      <div class="pkg-panel reveal-up">
+        <h3>Digital Menu Board Packages</h3>
+        <p class="pkg-intro">Complete packages with screens, mounts, media player, design &amp; installation.</p>
+        <div class="pkg-cards">
+          <div class="pkg-card">
+            <span class="pkg-tag">2 × 43"</span>
+            <h4>Starter Pack</h4>
+            <p class="pkg-for">Perfect for small cafes and takeaways.</p>
+            <ul class="pkg-feats">
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> 2 × 43" Screens</li>
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Media Player</li>
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Custom Design</li>
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Installation</li>
+            </ul>
+            <div class="pkg-price">£2,999 <small>+VAT</small></div>
+            <a href="#quote" class="pkg-btn">View Details</a>
+          </div>
+          <div class="pkg-card popular">
+            <span class="pkg-tag">3 × 43"</span>
+            <h4>Business Pack</h4>
+            <p class="pkg-for">Ideal for restaurants and fast casual.</p>
+            <ul class="pkg-feats">
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> 3 × 43" Screens</li>
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Media Player</li>
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Custom Design</li>
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Installation</li>
+            </ul>
+            <div class="pkg-price">£4,299 <small>+VAT</small></div>
+            <a href="#quote" class="pkg-btn">View Details</a>
+          </div>
+          <div class="pkg-card">
+            <span class="pkg-tag">5 × 43"</span>
+            <h4>Pro Pack</h4>
+            <p class="pkg-for">Maximum impact for high-volume venues.</p>
+            <ul class="pkg-feats">
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> 5 × 43" Screens</li>
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Media Player</li>
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Custom Design</li>
+              <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Installation</li>
+            </ul>
+            <div class="pkg-price">£5,499 <small>+VAT</small></div>
+            <a href="#quote" class="pkg-btn">View Details</a>
+          </div>
+        </div>
+        <p class="pkg-note">Need a different size? We can customise a package to suit your space and budget.</p>
+      </div>
+
+      <!-- Displays -->
+      <div class="displays-panel reveal-up delay-1">
+        <h3>Selected Displays</h3>
+        <p class="pkg-intro">High quality commercial-grade screens.</p>
+        <div class="display-grid">
+          <div class="display-card">
+            <div class="display-thumb"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=400" alt="43 inch display"></div>
+            <h5>43" Indoor Display</h5>
+            <div class="spec">500 nits</div>
+            <div class="price">£699 <small>+VAT</small></div>
+            <a href="#quote" class="view">View Product</a>
+          </div>
+          <div class="display-card">
+            <div class="display-thumb"><img src="https://images.unsplash.com/photo-1601944177325-f8867652837f?auto=format&fit=crop&q=80&w=400" alt="55 inch display"></div>
+            <h5>55" Indoor Display</h5>
+            <div class="spec">500 nits</div>
+            <div class="price">£949 <small>+VAT</small></div>
+            <a href="#quote" class="view">View Product</a>
+          </div>
+          <div class="display-card">
+            <div class="display-thumb"><img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&q=80&w=400" alt="65 inch display"></div>
+            <h5>65" Indoor Display</h5>
+            <div class="spec">500 nits</div>
+            <div class="price">£1,299 <small>+VAT</small></div>
+            <a href="#quote" class="view">View Product</a>
+          </div>
+          <div class="display-card">
+            <div class="display-thumb"><img src="https://images.unsplash.com/photo-1552975084-6e027cd345c2?auto=format&fit=crop&q=80&w=400" alt="75 inch display"></div>
+            <h5>75" Indoor Display</h5>
+            <div class="spec">500 nits</div>
+            <div class="price">£1,799 <small>+VAT</small></div>
+            <a href="#quote" class="view">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom signage strip -->
+    <div class="custom-strip reveal-up">
+      <div class="cs-left">
+        <iconify-icon icon="solar:magic-stick-3-bold-duotone"></iconify-icon>
+        <div>
+          <h4>Custom Signage &amp; Neon</h4>
+          <p>From quote-based shopfront signs to bespoke LED neon — we bring your brand to life.</p>
+        </div>
+      </div>
+      <a href="#quote" class="btn-solid btn-large magnetic" data-strength="30">Get a Custom Quote <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section-padding light-bg">
+  <div class="container">
+    <span class="sig-eyebrow reveal-up">Our Process</span>
+    <h2 class="sig-section-title dark-heading reveal-up">Designed. Delivered. <span class="accent-text">Done right.</span></h2>
+    <div style="height:56px"></div>
+
+    <div class="process-grid">
+      <div class="proc-steps reveal-up">
+        <div class="proc-row">
+          <div class="proc-step">
+            <div class="proc-num">1</div>
+            <h4>Discover</h4>
+            <p>We learn about your business, goals and customers.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">2</div>
+            <h4>Design</h4>
+            <p>We create custom concepts that bring your brand to life.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">3</div>
+            <h4>Approve</h4>
+            <p>You review, refine and approve with total confidence.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">4</div>
+            <h4>Build</h4>
+            <p>We source, build and quality-check every component.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">5</div>
+            <h4>Install</h4>
+            <p>Our team installs professionally with minimal downtime.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">6</div>
+            <h4>Support</h4>
+            <p>We're here for you with ongoing support and maintenance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="install-card reveal-right">
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=700" alt="Professional installation">
+        <div class="install-body">
+          <h4>Site Survey &amp; Installation</h4>
+          <p>We offer free site surveys across the UK to ensure the perfect placement, viewing angles, power and connectivity.</p>
+          <ul class="install-list">
+            <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Free site assessment</li>
+            <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Expert placement advice</li>
+            <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Professional installation</li>
+            <li><iconify-icon icon="solar:check-circle-bold"></iconify-icon> Aftercare &amp; support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="section-padding dark-section">
+  <div class="container">
+    <span class="sig-eyebrow reveal-up">We Work With A Range Of Businesses</span>
+    <h2 class="sig-section-title reveal-up" style="color:#fff;">Trusted by businesses <span class="accent-text">like yours.</span></h2>
+    <div style="height:48px"></div>
+
+    <div class="ind-grid">
+      <div class="ind-card reveal-up"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=400" alt="Cafes"><span>Cafes &amp; Restaurants</span></div>
+      <div class="ind-card reveal-up"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=400" alt="Retail"><span>Retail Stores</span></div>
+      <div class="ind-card reveal-up"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=400" alt="Gyms"><span>Gyms &amp; Fitness</span></div>
+      <div class="ind-card reveal-up"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=400" alt="Medical"><span>Medical &amp; Allied Health</span></div>
+      <div class="ind-card reveal-up"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=400" alt="Salons"><span>Salons &amp; Spas</span></div>
+      <div class="ind-card reveal-up"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=400" alt="Hotels"><span>Hotels &amp; Hospitality</span></div>
+      <div class="ind-card reveal-up"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=400" alt="Corporate"><span>Corporate &amp; Offices</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-padding light-bg">
+  <div class="container">
+    <span class="sig-eyebrow reveal-up">FAQs</span>
+    <h2 class="sig-section-title dark-heading reveal-up">Questions? <span class="accent-text">We've got answers.</span></h2>
+    <div style="height:48px"></div>
+
+    <div class="faq-layout">
+      <div class="faq-col reveal-up">
+        <div class="faq-item">
+          <button class="faq-q">Do you only sell hardware? <iconify-icon icon="solar:add-circle-linear"></iconify-icon></button>
+          <div class="faq-a"><p>No. We provide an end-to-end service including design, content, installation and ongoing support — not just the screens.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can you help with content and designs? <iconify-icon icon="solar:add-circle-linear"></iconify-icon></button>
+          <div class="faq-a"><p>Absolutely. Our in-house design team creates bespoke menus, adverts and animations that match your brand perfectly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you offer financing options? <iconify-icon icon="solar:add-circle-linear"></iconify-icon></button>
+          <div class="faq-a"><p>Yes. We offer flexible finance and leasing options so you can spread the cost across affordable monthly payments.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How long does installation take? <iconify-icon icon="solar:add-circle-linear"></iconify-icon></button>
+          <div class="faq-a"><p>Most installations are completed in a single day with minimal disruption. Larger projects are scheduled around your trading hours.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-col reveal-up delay-1">
+        <div class="faq-item">
+          <button class="faq-q">Do your screens come with a warranty? <iconify-icon icon="solar:add-circle-linear"></iconify-icon></button>
+          <div class="faq-a"><p>Every display ships with a full manufacturer warranty, and we offer extended cover plus on-site support packages.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I update content myself? <iconify-icon icon="solar:add-circle-linear"></iconify-icon></button>
+          <div class="faq-a"><p>Yes. Our cloud dashboard lets you change prices, offers and images from any device in seconds — or we can manage it for you.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you service my area? <iconify-icon icon="solar:add-circle-linear"></iconify-icon></button>
+          <div class="faq-a"><p>We install nationwide across the UK. Book a free site survey and we'll confirm availability for your location.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What if I need support after installation? <iconify-icon icon="solar:add-circle-linear"></iconify-icon></button>
+          <div class="faq-a"><p>Our UK-based support team is just a phone call away, with rapid-response maintenance and remote troubleshooting.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-cta reveal-up delay-2">
+        <iconify-icon icon="solar:chat-round-call-bold-duotone"></iconify-icon>
+        <h4>Still have questions?</h4>
+        <p>Our team is here to help you find the perfect signage solution for your business.</p>
+        <a href="#quote" class="btn-solid btn-large magnetic" data-strength="30">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG CTA / QUOTE -->
+<section id="quote" class="sig-cta">
+  <iconify-icon icon="solar:layers-minimalistic-bold-duotone" class="sig-cta-watermark"></iconify-icon>
+  <div class="container sig-cta-inner">
+    <div>
+      <h2>Let's make your business, brighter.</h2>
+      <p>Book a free design consultation and discover the perfect signage solution for your business.</p>
+    </div>
+    <div class="hero-buttons">
+      <a href="tel:07842088092" class="btn-dark magnetic" data-strength="20"><iconify-icon icon="solar:phone-calling-bold-duotone"></iconify-icon> Book Free Consultation</a>
+      <a href="mailto:hello@plemmo.com?subject=Signage%20Quote%20Request" class="btn-ghost-dark magnetic" data-strength="20">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <iconify-icon icon="solar:layers-minimalistic-bold-duotone" width="28" style="color: var(--accent)"></iconify-icon>
+        Plemmo
+      </div>
+      <p class="tagline">"We provide for and care about local businesses."</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="link-col">
+        <h4>Navigation</h4>
+        <a href="../index.html">Home</a>
+        <a href="#">About</a>
+        <a href="#">Refer &amp; Earn</a>
+      </div>
+      <div class="link-col">
+        <h4>Solutions</h4>
+        <a href="card-machines.html">Card Machines</a>
+        <a href="epos.html">EPOS Systems</a>
+        <a href="../index.html#funding">Business Funding</a>
+        <a href="signage.html">Signage</a>
+      </div>
+      <div class="link-col">
+        <h4>More</h4>
+        <a href="#">Call Centre</a>
+        <a href="#">Utilities</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <div class="disclaimer">
+      Plemmo is a trading name of [Registered Company Name]. Signage prices shown exclude VAT and are indicative; final quotes are subject to site survey. All offers are subject to status and provider T&amp;Cs.
+    </div>
+    <div class="copyright">Copyright © 2026 Plemmo. All Rights Reserved</div>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script>
+  // ---- Before / After slider ----
+  (function () {
+    const range = document.getElementById('baRange');
+    const after = document.getElementById('baAfter');
+    const handle = document.getElementById('baHandle');
+    if (range && after && handle) {
+      const update = (v) => {
+        after.style.clipPath = `inset(0 0 0 ${v}%)`;
+        handle.style.left = v + '%';
+      };
+      range.addEventListener('input', (e) => update(e.target.value));
+      update(range.value);
+    }
+  })();
+
+  // ---- FAQ accordion ----
+  document.querySelectorAll('.faq-item').forEach((item) => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      // close siblings in same column for a clean single-open feel
+      item.parentElement.querySelectorAll('.faq-item.open').forEach((other) => {
+        if (other !== item) { other.classList.remove('open'); other.querySelector('.faq-a').style.maxHeight = null; }
+      });
+      if (isOpen) {
+        item.classList.remove('open');
+        a.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+</body>
+</html>
